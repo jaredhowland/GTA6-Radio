@@ -6,6 +6,8 @@ services:
         YOUTUBE_DATA_API_KEY: ${YOUTUBE_DATA_API_KEY:-}
     container_name: gta6-radio
     restart: unless-stopped
+    networks:
+      - pangolin_frontend
     ports:
       - "${GTA6_RADIO_PORT:-3000}:80"
     healthcheck:
@@ -14,3 +16,7 @@ services:
       timeout: 3s
       start_period: 5s
       retries: 3
+
+networks:
+  pangolin_frontend:
+    external: true
